@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package quickcart;
+
+message Notification {
+  string id = 1;
+  string user_id = 2;
+  string title = 3;
+  string body = 4;
+  string type = 5;
+  string reference_id = 6;
+  bool is_read = 7;
+  string created_at = 8;
+}
+
+message NotificationListResponse {
+  repeated Notification notifications = 1;
+  int32 total = 2;
+  int32 unread_count = 3;
+}
+
+message CreateNotificationRequest {
+  string title = 1;
+  string body = 2;
+  string type = 3;
+  string reference_id = 4;
+  repeated string user_ids = 5;
+  bool send_to_all = 6;
+}
+
+message MarkReadRequest {
+  repeated string notification_ids = 1;
+}
+
+message MarkReadResponse {
+  bool success = 1;
+  int32 unread_count = 2;
+}

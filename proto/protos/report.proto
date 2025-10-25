@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package quickcart;
+
+message CategoryAnalytics {
+  string category = 1;
+  double sales_amount = 2;
+  int32 order_count = 3;
+  double percentage = 4;
+}
+
+message PaymentMethodAnalytics {
+  string method = 1;
+  double amount = 2;
+  int32 count = 3;
+  double percentage = 4;
+}
+
+message OrderStatusAnalytics {
+  string status = 1;
+  int32 count = 2;
+  double percentage = 3;
+}
+
+message MonthlyRevenueData {
+  string month = 1;
+  int32 year = 2;
+  double revenue = 3;
+  int32 order_count = 4;
+}
+
+message DailyRevenueData {
+  string date = 1;
+  double revenue = 2;
+  int32 order_count = 3;
+}
+
+message Report {
+  repeated CategoryAnalytics category_analytics = 1;
+  repeated PaymentMethodAnalytics payment_method_analytics = 2;
+  repeated OrderStatusAnalytics order_status_analytics = 3;
+  repeated MonthlyRevenueData monthly_revenue = 4;
+  repeated DailyRevenueData daily_revenue = 5;
+  map<string, double> growth_rates = 6;
+}
+
+message ReportRequest {
+  string start_date = 1;
+  string end_date = 2;
+  string period = 3;
+}

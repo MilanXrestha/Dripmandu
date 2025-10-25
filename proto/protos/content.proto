@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package quickcart;
+
+message Content {
+  string id = 1;
+  string type = 2;
+  string title_en = 3;
+  string title_np = 4;
+  string content_en = 5;
+  string content_np = 6;
+  string title = 7;
+  string content = 8;
+  string created_at = 9;
+  string updated_at = 10;
+}

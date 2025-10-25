@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package quickcart;
+
+import "common.proto";
+
+message User {
+  string id = 1;
+  string email = 2;
+  string full_name = 3;
+  string phone = 4;
+  bool is_admin = 5;
+  string fcm_token = 6;
+  string user_role = 7;
+  string created_at = 8;
+  string updated_at = 9;
+  repeated Address addresses = 10;
+  string photo_url = 11;
+  string firebase_uid = 12;
+}
+
+message UserListResponse {
+  repeated User users = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 per_page = 4;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+  string firebase_uid = 3;
+}
+
+message LoginResponse {
+  User user = 1;
+  string token = 2;
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string full_name = 3;
+  string phone = 4;
+  string fcm_token = 5;
+  string photo_url = 6;
+}
+
+message RegisterResponse {
+  User user = 1;
+  string token = 2;
+}
+
+message UpdateFcmTokenRequest {
+  string fcm_token = 1;
+}
+
+message UpdateFcmTokenResponse {
+  bool success = 1;
+}
+
+message UpdateProfilePhotoRequest {
+  string photo_url = 1;
+}
+
+message UpdateProfilePhotoResponse {
+  bool success = 1;
+  string photo_url = 2;
+}
+
+message SyncFirebaseUserRequest {
+  string firebase_uid = 1;
+  string email = 2;
+  string full_name = 3;
+  string phone = 4;
+  string photo_url = 5;
+  string fcm_token = 6;
+}
+
+message SyncFirebaseUserResponse {
+  User user = 1;
+  bool success = 2;
+  string message = 3;
+  string token = 4;
+}

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package quickcart;
+
+message WishlistItem {
+  string id = 1;
+  string product_id = 2;
+  string name = 3;
+  double price = 4;
+  double discount_price = 5;
+  string image_url = 6;
+}
+
+message Wishlist {
+  string id = 1;
+  string user_id = 2;
+  repeated WishlistItem items = 3;
+  int32 item_count = 4;
+}
+
+message AddToWishlistRequest {
+  string product_id = 1;
+}

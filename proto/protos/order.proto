@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+package quickcart;
+
+import "common.proto";
+
+message Order {
+  string id = 1;
+  string user_id = 2;
+  double total_amount = 3;
+  string payment_method = 4;
+  string payment_status = 5;
+  string order_status = 6;
+  string transaction_id = 7;
+  string shipping_address_id = 8;
+  string created_at = 9;
+  string updated_at = 10;
+  repeated OrderItem items = 11;
+  Address shipping_address = 12;
+  string display_order_number = 13;
+}
+
+message OrderItem {
+  string id = 1;
+  string order_id = 2;
+  string product_id = 3;
+  string variant_id = 4;
+  string product_name = 5;
+  double unit_price = 6;
+  int32 quantity = 7;
+  double total_price = 8;
+  string image_url = 9;
+  string size = 10;
+  string color = 11;
+}
+
+message CreateOrderRequest {
+  string shipping_address_id = 1;
+  string payment_method = 2;
+}
+
+message OrderStatusUpdateRequest {
+  string status = 1;
+}
+
+message OrderStatistics {
+  int32 user_count = 1;
+  int32 product_count = 2;
+  int32 order_count = 3;
+  double revenue = 4;
+  OrderStatusCounts order_status_counts = 5;
+  repeated RecentOrder recent_orders = 6;
+  repeated SalesData sales_data = 7;
+  repeated CategorySalesData category_data = 8;
+}
+
+message OrderStatusCounts {
+  int32 pending = 1;
+  int32 processing = 2;
+  int32 shipped = 3;
+  int32 delivered = 4;
+  int32 cancelled = 5;
+  int32 returned = 6;
+  int32 refunded = 7;
+}
+
+message RecentOrder {
+  string id = 1;
+  string user_id = 2;
+  double total_amount = 3;
+  string payment_method = 4;
+  string payment_status = 5;
+  string order_status = 6;
+  string transaction_id = 7;
+  string created_at = 8;
+  string user_name = 9;
+  int32 item_count = 10;
+}
+
+message SalesData {
+  string date = 1;
+  double sales = 2;
+}
+
+message CategorySalesData {
+  string category = 1;
+  double sales = 2;
+  int32 percentage = 3;
+}
+
+message OrderListResponse {
+  repeated Order orders = 1;
+}

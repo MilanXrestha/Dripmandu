@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package quickcart;
+
+// Address message used by multiple services
+message Address {
+  string id = 1;
+  string user_id = 2;
+  string full_name = 3;
+  string phone_number = 4;
+  string address_line1 = 5;
+  string address_line2 = 6;
+  string city = 7;
+  string state = 8;
+  string postal_code = 9;
+  string country = 10;
+  bool is_default = 11;
+
+  double latitude = 12;
+  double longitude = 13;
+}

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package quickcart;
+
+message Review {
+  string id = 1;
+  string user_id = 2;
+  string product_id = 3;
+  int32 rating = 4;
+  string comment_en = 5;
+  string comment_np = 6;
+  string comment = 7;
+  string created_at = 8;
+  string updated_at = 9;
+  string user_name = 10;
+}
+
+message ReviewStatistics {
+  double average = 1;
+  int32 count = 2;
+  map<string, int32> distribution = 3;
+}
+
+message ProductReviewsResponse {
+  repeated Review reviews = 1;
+  ReviewStatistics stats = 2;
+}
+
+message CreateReviewRequest {
+  string product_id = 1;
+  int32 rating = 2;
+  string comment_en = 3;
+  string comment_np = 4;
+}
+
+message UpdateReviewRequest {
+  int32 rating = 1;
+  string comment_en = 2;
+  string comment_np = 3;
+}
+
+message ReviewListResponse {
+  repeated Review reviews = 1;
+}

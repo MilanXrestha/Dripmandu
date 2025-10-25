@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package quickcart;
+
+message Product {
+  string id = 1;
+  string name_en = 2;
+  string name_np = 3;
+  string description_en = 4;
+  string description_np = 5;
+  double price = 6;
+  double discount_price = 7;
+  string category_id = 8;
+  int32 stock_quantity = 9;
+  bool is_featured = 10;
+  bool is_new_arrival = 11;
+  bool is_best_deal = 12;
+  bool is_top_rated = 13;
+  string category_name_en = 14;
+  string category_name_np = 15;
+  repeated ProductImage images = 16;
+  repeated ProductVariant variants = 17;
+  string created_at = 18;
+  string updated_at = 19;
+  double average_rating = 20;
+  int32 review_count = 21;
+}
+
+message ProductImage {
+  string id = 1;
+  string product_id = 2;
+  string image_url = 3;
+  bool is_primary = 4;
+}
+
+message ProductVariant {
+  string id = 1;
+  string product_id = 2;
+  string size = 3;
+  string color = 4;
+  double price_adjustment = 5;
+  int32 stock_quantity = 6;
+}
+
+message ProductListResponse {
+  repeated Product products = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 pages = 4;
+}
+
+message ProductSearchRequest {
+  string query = 1;
+  string language = 2;
+  string category_id = 3;
+  double min_price = 4;
+  double max_price = 5;
+  string sort_by = 6;
+  int32 limit = 7;
+  int32 page = 8;
+}

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "980306343",
+    "project_id": "quickcart-5a7b3",
+    "storage_bucket": "quickcart-5a7b3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:980306343:android:7ad64b1363b0656f550e82",
+        "android_client_info": {
+          "package_name": "com.ecommerce.quickcart"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "980306343-1s0esob5a5r8oboa4p0g51gonudupt3l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ecommerce.quickcart",
+            "certificate_hash": "5ceb676542d4ce16afd862f1966413fe9d2e98d4"
+          }
+        },
+        {
+          "client_id": "980306343-g17ub2fn2eg9jijq49etv7tak585h74v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIgoj9Klq-m_VKQXShzD26vabqvy9TBGo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "980306343-g17ub2fn2eg9jijq49etv7tak585h74v.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "980306343-si46h5h6pc7fjjojkj2537m6s7rb1u2m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ecommerce.quickCart"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package quickcart;
+
+message Category {
+  string id = 1;
+  string name_en = 2;
+  string name_np = 3;
+  string description_en = 4;
+  string description_np = 5;
+  string image_url = 6;
+  int32 product_count = 7;
+  string created_at = 8;
+  string updated_at = 9;
+}
+
+message CategoryListResponse {
+  repeated Category categories = 1;
+}

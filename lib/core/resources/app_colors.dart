@@ -1,38 +1,69 @@
 import 'package:flutter/material.dart';
 
-abstract class AppColors {
-  // Primary colors
-  static const Color primaryLight = Color(0xFF3366FF);
-  static const Color primaryDark = Color(0xFF5983FF);
+/// Defines a set of colors used throughout the application for theming.
+class AppColors {
+  /// Primary color for main UI elements like buttons and icons.
+  final Color primary;
 
-  // Secondary colors
-  static const Color secondaryLight = Color(0xFFFF6B6B);
-  static const Color secondaryDark = Color(0xFFFF8585);
+  /// Variant of the primary color for hover or alternate states.
+  final Color primaryVariant;
 
-  // Background colors
-  static const Color backgroundLight = Color(0xFFF8F9FA);
-  static const Color backgroundDark = Color(0xFF121212);
+  /// Secondary color for accents and secondary UI elements.
+  final Color secondary;
 
-  // Surface colors
-  static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceDark = Color(0xFF1E1E1E);
+  /// Variant of the secondary color for hover or alternate states.
+  final Color secondaryVariant;
 
-  // Text colors
-  static const Color textPrimaryLight = Color(0xFF212529);
-  static const Color textPrimaryDark = Color(0xFFF8F9FA);
-  static const Color textSecondaryLight = Color(0xFF6C757D);
-  static const Color textSecondaryDark = Color(0xFFADB5BD);
+  /// Background color for the application's main background.
+  final Color background;
 
-  // Utility colors
-  static const Color errorLight = Color(0xFFDC3545);
-  static const Color errorDark = Color(0xFFEF5350);
-  static const Color successLight = Color(0xFF28A745);
-  static const Color successDark = Color(0xFF66BB6A);
+  /// Surface color for cards, dialogs, and elevated UI elements.
+  final Color surface;
 
-  // Gradients
-  static const LinearGradient primaryGradient = LinearGradient(
-    colors: [primaryLight, Color(0xFF5983FF)],
+  /// Primary text color for main content.
+  final Color textPrimary;
+
+  /// Secondary text color for subtitles or less prominent text.
+  final Color textSecondary;
+
+  /// Color used for error states and alerts.
+  final Color error;
+
+  /// Color used for success states and confirmations.
+  final Color success;
+
+  /// Middle color for gradient transitions.
+  final Color gradientMiddle;
+
+  /// End color for gradient transitions.
+  final Color gradientEnd;
+
+  const AppColors({
+    required this.primary,
+    required this.primaryVariant,
+    required this.secondary,
+    required this.secondaryVariant,
+    required this.background,
+    required this.surface,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.error,
+    required this.success,
+    required this.gradientMiddle,
+    required this.gradientEnd,
+  });
+
+  /// Gradient transitioning from primary to primaryVariant color.
+  LinearGradient get primaryGradient => LinearGradient(
+    colors: [primary, primaryVariant],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
+  );
+
+  /// Gradient transitioning through background, gradientMiddle, and gradientEnd colors.
+  LinearGradient get backgroundGradient => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [background, gradientMiddle, gradientEnd],
   );
 }

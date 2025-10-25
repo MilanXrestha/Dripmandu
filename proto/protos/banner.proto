@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package quickcart;
+
+message Banner {
+  string id = 1;
+  string title_en = 2;
+  string title_np = 3;
+  string subtitle_en = 4;
+  string subtitle_np = 5;
+  string image_url = 6;
+  string action_link = 7;
+  int32 display_order = 8;
+  bool is_active = 9;
+  string created_at = 10;
+  string updated_at = 11;
+}
+
+message BannerListResponse {
+  repeated Banner banners = 1;
+}
+
+message BannerResponse {
+  string id = 1;
+  string title = 2;
+  string subtitle = 3;
+  string image_url = 4;
+  string action_link = 5;
+  int32 display_order = 6;
+}

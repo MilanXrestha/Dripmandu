@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package quickcart;
+
+message Short {
+  string id = 1;
+  string title_en = 2;
+  string title_np = 3;
+  string description_en = 4;
+  string description_np = 5;
+  string title = 6;
+  string description = 7;
+  string video_url = 8;
+  string thumbnail_url = 9;
+  int32 view_count = 10;
+  int32 like_count = 11;
+  string created_at = 12;
+  string updated_at = 13;
+  string product_id = 14;
+  string product_name = 15;
+  double price = 16;
+  double discount_price = 17;
+  string product_image = 18;
+  bool user_liked = 19;
+}
+
+message ShortListResponse {
+  repeated Short shorts = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 pages = 4;
+}
+
+message LikeResponse {
+  bool liked = 1;
+  int32 like_count = 2;
+}
