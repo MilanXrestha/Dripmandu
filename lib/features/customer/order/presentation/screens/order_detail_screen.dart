@@ -8,7 +8,7 @@ import '../../../../../core/resources/app_colors.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/utils/number_format_utils.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../admin/orders/domain/entities/order_entity.dart';
 import '../../../../admin/orders/presentation/widgets/order_detail_shimmer.dart';
 import '../bloc/customer_order_bloc.dart';

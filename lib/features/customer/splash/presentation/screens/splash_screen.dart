@@ -7,7 +7,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../../../../core/di/injection_container.dart' as di;
 import '../../../main/presentation/bloc/customer_data_bloc.dart';

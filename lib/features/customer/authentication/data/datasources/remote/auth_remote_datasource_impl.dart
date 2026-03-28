@@ -1,8 +1,7 @@
 import 'dart:typed_data';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:dio/dio.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import '../../../../../../core/constants/api_constants.dart';
 import '../../../../../../core/error/exceptions.dart';
 import '../../../../../../core/services/fcm_service.dart';
@@ -14,13 +13,11 @@ import '../../../../../../generated/protos/user.pb.dart' as user_pb;
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   final firebase_auth.FirebaseAuth firebaseAuth;
-  final FacebookAuth facebookAuth;
   final Dio dio;
   final AuthLocalDataSource localDataSource;
 
   AuthRemoteDataSourceImpl({
     required this.firebaseAuth,
-    required this.facebookAuth,
     required this.dio,
     required this.localDataSource,
   });
@@ -390,186 +387,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   // ============================================
-  // FACEBOOK SIGN IN
-  // ============================================
-
-  @override
-  Future<UserModel> signInWithFacebook() async {
-    try {
-      final LoginResult result = await facebookAuth.login(
-        permissions: ['public_profile', 'email'],
-        loginBehavior: LoginBehavior.dialogOnly,
-      );
-
-      if (result.status != LoginStatus.success) {
-        throw AuthException(
-          message: 'Facebook login failed: ${result.message}',
-        );
-      }
-
-      final AccessToken? accessToken = result.accessToken;
-      if (accessToken == null) {
-        throw const AuthException(
-          message: 'Failed to get Facebook access token',
-        );
-      }
-
-      final userData = await facebookAuth.getUserData(
-        fields: "name,email,picture.width(200)",
-      );
-
-      final firebase_auth.OAuthCredential credential =
-      firebase_auth.FacebookAuthProvider.credential(accessToken.tokenString);
-
-      final userCredential = await firebaseAuth.signInWithCredential(credential);
-
-      if (userCredential.user != null) {
-        if ((userCredential.user!.displayName == null ||
-            userCredential.user!.displayName!.isEmpty ||
-            userCredential.user!.displayName == "-") &&
-            userData['name'] != null) {
-          await userCredential.user!.updateDisplayName(
-            userData['name'].toString(),
-          );
-        }
-
-        if (userCredential.user!.photoURL == null &&
-            userData['picture'] != null &&
-            userData['picture']['data'] != null &&
-            userData['picture']['data']['url'] != null) {
-          final photoUrl = userData['picture']['data']['url'].toString();
-          await userCredential.user!.updatePhotoURL(photoUrl);
-        }
-
-        await userCredential.user!.reload();
-        final updatedUser = firebaseAuth.currentUser!;
-
-        final userModel = UserModel.fromFirebaseUser(updatedUser);
-        final fcmToken = await localDataSource.getFcmToken();
-        return await syncUserWithDatabase(userModel, fcmToken: fcmToken);
-      } else {
-        throw const AuthException(
-          message: 'User is null after Facebook authentication',
-        );
-      }
-    } on firebase_auth.FirebaseAuthException catch (e) {
-      throw AuthException(
-        message: e.message ?? 'Unknown Firebase Authentication error',
-      );
-    } catch (e) {
-      throw AuthException(message: e.toString());
-    }
-  }
-
-  // ============================================
-  // PHONE AUTHENTICATION
-  // ============================================
-
-  @override
-  Future<void> verifyPhoneNumber({
-    required String phoneNumber,
-    required Function(UserModel) verificationCompleted,
-    required Function(Exception) verificationFailed,
-    required Function(String, int?) codeSent,
-    required Function(String) codeAutoRetrievalTimeout,
-  }) async {
-    try {
-      
-
-      await firebaseAuth.verifyPhoneNumber(
-        phoneNumber: phoneNumber,
-        verificationCompleted:
-            (firebase_auth.PhoneAuthCredential credential) async {
-          
-          try {
-            final userCredential = await firebaseAuth.signInWithCredential(
-              credential,
-            );
-            if (userCredential.user != null) {
-              final userModel = UserModel.fromFirebaseUser(
-                userCredential.user!,
-              );
-              final fcmToken = await localDataSource.getFcmToken();
-              final syncedUser = await syncUserWithDatabase(
-                userModel,
-                fcmToken: fcmToken,
-              );
-              verificationCompleted(syncedUser);
-            }
-          } catch (e) {
-            
-            verificationFailed(AuthException(message: e.toString()));
-          }
-        },
-        verificationFailed: (firebase_auth.FirebaseAuthException e) {
-          
-          verificationFailed(
-            AuthException(message: e.message ?? 'Phone verification failed'),
-          );
-        },
-        codeSent: (String verId, int? resendToken) {
-          
-          codeSent(verId, resendToken);
-        },
-        codeAutoRetrievalTimeout: (String verId) {
-          
-          codeAutoRetrievalTimeout(verId);
-        },
-        timeout: const Duration(seconds: 60),
-      );
-    } catch (e) {
-      
-      throw AuthException(message: e.toString());
-    }
-  }
-
-  @override
-  Future<UserModel> verifyOTP({
-    required String verificationId,
-    required String otp,
-  }) async {
-    try {
-      
-      
-      
-
-      final credential = firebase_auth.PhoneAuthProvider.credential(
-        verificationId: verificationId,
-        smsCode: otp,
-      );
-
-      final userCredential = await firebaseAuth.signInWithCredential(credential);
-
-      if (userCredential.user != null) {
-        
-        
-        
-
-        final userModel = UserModel.fromFirebaseUser(userCredential.user!);
-        final fcmToken = await localDataSource.getFcmToken();
-
-        
-        final syncedUser = await syncUserWithDatabase(userModel, fcmToken: fcmToken);
-
-        
-        return syncedUser;
-      } else {
-        throw const AuthException(
-          message: 'User is null after phone authentication',
-        );
-      }
-    } on firebase_auth.FirebaseAuthException catch (e) {
-      
-      throw AuthException(
-        message: e.message ?? 'Invalid OTP code',
-      );
-    } catch (e) {
-      
-      throw AuthException(message: e.toString());
-    }
-  }
-
-  // ============================================
   // FCM TOKEN MANAGEMENT
   // ============================================
 
@@ -674,14 +491,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         
       }
 
-      // Sign out from Facebook
-      try {
-        
-        await facebookAuth.logOut();
-        
-      } catch (e) {
-        
-      }
+
 
       
     } catch (e) {

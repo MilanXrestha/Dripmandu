@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/storage/local/hive_manager.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../categories/presentation/widgets/search_box.dart';
 import '../../domain/entities/shorts_entity.dart';
 import '../../../main/presentation/bloc/admin_data_bloc.dart';

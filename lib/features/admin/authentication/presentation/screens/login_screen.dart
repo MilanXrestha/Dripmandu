@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:quick_cart/features/admin/authentication/presentation/bloc/auth_event.dart'
+import 'package:esports/features/admin/authentication/presentation/bloc/auth_event.dart'
     show LoginEvent;
-import 'package:quick_cart/features/admin/authentication/presentation/bloc/auth_state.dart';
+import 'package:esports/features/admin/authentication/presentation/bloc/auth_state.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import '../../../../../core/localization/cubit/localization_cubit.dart';
 import '../../../../../core/theme/cubit/theme_cubit.dart';
 import '../../../../../core/theme/cubit/theme_state.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../../shared/presentation/widgets/animation_particles.dart';
 import '../bloc/auth_bloc.dart';
@@ -321,7 +321,7 @@ class _LoginScreenState extends State<LoginScreen>
 
                     // Application name
                     Text(
-                      AppLocalizations.of(context)?.appName ?? 'DRIPMANDU',
+                      AppLocalizations.of(context)?.appName ?? 'ESPORTS',
                       style: TextStyle(
                         fontSize: 36.sp,
                         fontWeight: FontWeight.w300,
@@ -431,7 +431,7 @@ class _LoginScreenState extends State<LoginScreen>
 
               // Application name
               Text(
-                AppLocalizations.of(context)?.appName ?? 'Dripmandu',
+                AppLocalizations.of(context)?.appName ?? 'Esports',
                 style: TextStyle(
                   fontSize: 28.sp,
                   fontWeight: FontWeight.w300,

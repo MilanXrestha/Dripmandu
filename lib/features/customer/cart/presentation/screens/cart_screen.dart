@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../../main/presentation/screens/main_screen.dart';
 import '../../../wishlist/presentation/widgets/wishlist_badge.dart';

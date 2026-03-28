@@ -24,10 +24,10 @@ class MapConstants {
 
   /// Required User-Agent header for Nominatim API requests to comply with OSM usage policy.
   /// Must include app name, version, and contact information.
-  static const String userAgent = 'Dripmandu/1.0.0 (Flutter; Android; com.ecommerce.quickcart)';
+  static const String userAgent = 'Esports/1.0.0 (Flutter; Android; com.esports.app)';
 
   /// Android package name used for map-related integrations.
-  static const String packageName = 'com.ecommerce.quickcart';
+  static const String packageName = 'com.esports.app';
 
   /// Rate limiting and debounce durations to prevent API abuse.
   static const Duration geocodingDebounce = Duration(milliseconds: 500);

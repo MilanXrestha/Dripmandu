@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:rxdart/subjects.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../config/flavor_config.dart';
+import '../config/app_config.dart';
 import '../constants/api_constants.dart';
 import '../constants/app_constants.dart';
 
@@ -180,8 +180,8 @@ class FCMService {
 
     if (Platform.isAndroid) {
       final channel = AndroidNotificationChannel(
-        'quickcart_notifications',
-        '${FlavorConfig.instance.name} Notifications',
+      'esports_notifications',
+        '${AppConfig.instance.name} Notifications',
         description: 'Notifications for orders, promotions, and updates',
         importance: Importance.high,
         enableVibration: true,
@@ -210,7 +210,7 @@ class FCMService {
 
     final androidDetails = AndroidNotificationDetails(
       'quickcart_notifications',
-      '${FlavorConfig.instance.name} Notifications',
+      '${AppConfig.instance.name} Notifications',
       channelDescription: 'Notifications for orders, promotions, and updates',
       importance: Importance.high,
       priority: Priority.high,
@@ -293,21 +293,19 @@ class FCMService {
     return await _getAndCacheToken();
   }
 
-  /// Subscribes to a flavor-aware FCM topic.
+  /// Subscribes to an FCM topic.
   Future<void> subscribeToTopic(String topic) async {
     try {
-      final flavorTopic = '${FlavorConfig.instance.flavor.name}_$topic';
-      await _messaging.subscribeToTopic(flavorTopic);
+      await _messaging.subscribeToTopic(topic);
     } catch (e) {
       // Handle error silently
     }
   }
 
-  /// Unsubscribes from a flavor-aware FCM topic.
+  /// Unsubscribes from an FCM topic.
   Future<void> unsubscribeFromTopic(String topic) async {
     try {
-      final flavorTopic = '${FlavorConfig.instance.flavor.name}_$topic';
-      await _messaging.unsubscribeFromTopic(flavorTopic);
+      await _messaging.unsubscribeFromTopic(topic);
     } catch (e) {
       // Handle error silently
     }

@@ -11,7 +11,7 @@ import '../../../../../core/services/geocoding_service.dart';
 import '../../../../../core/services/custom_tile_provider.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../core/constants/map_constants.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../bloc/map_location_bloc.dart';
 import '../bloc/map_location_event.dart';
 import '../bloc/map_location_state.dart';

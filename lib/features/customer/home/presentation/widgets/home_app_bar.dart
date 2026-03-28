@@ -5,7 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../../../authentication/data/models/user_model.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../notification/presentation/widgets/notification_badge.dart';

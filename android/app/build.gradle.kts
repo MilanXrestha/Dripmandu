@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.ecommerce.quickcart"
+    namespace = "com.esports.app"
     compileSdk = 36
 
     compileOptions {
@@ -19,11 +19,10 @@ android {
         jvmTarget = "11"
     }
 
-    // ADD FLAVOR DIMENSIONS
-    flavorDimensions += listOf("default")
+
 
     defaultConfig {
-        applicationId = "com.ecommerce.quickcart"
+        applicationId = "com.esports.app"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = 1
@@ -31,27 +30,7 @@ android {
         multiDexEnabled = true
     }
 
-    // ADD PRODUCT FLAVORS
-    productFlavors {
-        create("dev") {
-            dimension = "default"
-            applicationIdSuffix = ".dev"
-            versionNameSuffix = "-dev"
-            resValue("string", "app_name", "Dripmandu DEV")
-        }
 
-        create("staging") {
-            dimension = "default"
-            applicationIdSuffix = ".staging"
-            versionNameSuffix = "-staging"
-            resValue("string", "app_name", "Dripmandu STAGING")
-        }
-
-        create("prod") {
-            dimension = "default"
-            resValue("string", "app_name", "Dripmandu")
-        }
-    }
 
     buildTypes {
         release {

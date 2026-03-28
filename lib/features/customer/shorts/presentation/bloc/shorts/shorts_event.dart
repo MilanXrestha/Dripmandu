@@ -43,16 +43,6 @@ class ShortsViewIncrementEvent extends ShortsEvent {
   List<Object?> get props => [shortId];
 }
 
-/// Event to download a short for offline viewing
-class ShortsDownloadEvent extends ShortsEvent {
-  final String shortId;
-
-  const ShortsDownloadEvent(this.shortId);
-
-  @override
-  List<Object?> get props => [shortId];
-}
-
 /// Event triggered when user swipes to different short
 /// Used for pre-caching upcoming videos
 class ShortsPageChangedEvent extends ShortsEvent {

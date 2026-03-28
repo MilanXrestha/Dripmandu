@@ -15,6 +15,4 @@ abstract class CustomerShortsRepository {
   /// Increments view count for analytics
   Future<bool> incrementViewCount(String id);
 
-  /// Retrieves shorts that have been downloaded locally
-  Future<List<CustomerShortEntity>> getDownloadedShorts();
 }

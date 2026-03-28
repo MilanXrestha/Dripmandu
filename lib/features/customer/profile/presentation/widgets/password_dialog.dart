@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:quick_cart/core/theme/app_colors_extension.dart';
+import 'package:esports/core/theme/app_colors_extension.dart';
 import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/utils/validation_service.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../bloc/profile/profile_edit_bloc.dart';
 import '../bloc/profile/profile_edit_event.dart';
 import '../bloc/profile/profile_edit_state.dart';

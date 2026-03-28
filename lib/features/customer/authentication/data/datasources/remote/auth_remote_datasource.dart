@@ -18,26 +18,10 @@ abstract class AuthRemoteDataSource {
 
   Future<UserModel> signInWithGoogle();
 
-  Future<UserModel> signInWithFacebook();
-
-  Future<void> verifyPhoneNumber({
-    required String phoneNumber,
-    required Function(UserModel) verificationCompleted,
-    required Function(Exception) verificationFailed,
-    required Function(String, int?) codeSent,
-    required Function(String) codeAutoRetrievalTimeout,
-  });
-
-  Future<UserModel> verifyOTP({
-    required String verificationId,
-    required String otp,
-  });
-
   Future<UserModel> syncUserWithDatabase(UserModel user, {String? fcmToken});
 
   Future<void> signOut();
 
-  // FCM Token Management - CORRECTED SIGNATURES
   Future<bool> updateFcmToken(String fcmToken);
   Future<bool> removeFcmToken();
 }

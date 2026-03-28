@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:quick_cart/core/theme/app_colors_extension.dart';
+import 'package:esports/core/theme/app_colors_extension.dart';
 import '../../../../../core/resources/app_text_styles.dart';
 
 class ProfileMenuItem extends StatelessWidget {

@@ -4,9 +4,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../../core/theme/app_colors_extension.dart';
+
 import '../../../../../core/resources/app_text_styles.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../admin/banners/domain/entities/banner_entity.dart';
 
 class BannerCarousel extends StatefulWidget {
@@ -157,153 +157,137 @@ class _BannerCarouselState extends State<BannerCarousel> {
 
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 6.w),
-      height: 300.h,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.bottomCenter,
-        children: [
-          // MAIN BANNER CARD
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              height: 160.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24.r),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: effectiveGradient,
-                ),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24.r),
-                child: Stack(
-                  children: [
-                    // Decorative circle
-                    Positioned(
-                      top: -40.h,
-                      right: 40.w,
-                      child: Container(
-                        width: 150.w,
-                        height: 150.w,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white.withOpacity(0.08),
-                        ),
-                      ),
-                    ),
-
-                    // TEXT CONTENT
-                    Positioned(
-                      left: 20.w,
-                      top: 0,
-                      bottom: 0,
-                      child: SizedBox(
-                        width: 0.42.sw,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            if (subtitle.isNotEmpty) ...[
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 10.w,
-                                  vertical: 4.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.25),
-                                  borderRadius: BorderRadius.circular(16.r),
-                                  border: Border.all(
-                                    color: Colors.white.withOpacity(0.5),
-                                    width: 1.5,
-                                  ),
-                                ),
-                                child: Text(
-                                  subtitle.toUpperCase(),
-                                  style: AppTextStyles.labelSmall.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 1.1,
-                                    fontSize: 8.sp,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(height: 8.h),
-                            ],
-
-                            Text(
-                              title,
-                              style: AppTextStyles.h4.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w900,
-                                height: 1.1,
-                                fontSize: 18.sp,
-                              ),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-
-                            SizedBox(height: 12.h),
-
-                            if (banner.actionLink.isNotEmpty)
-                              _buildShopNowButton(context, banner, l10n.shopNow),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    // Tap overlay
-                    Positioned.fill(
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () => _handleBannerTap(context, banner),
-                          borderRadius: BorderRadius.circular(24.r),
-                          splashColor: Colors.white.withOpacity(0.1),
-                          highlightColor: Colors.white.withOpacity(0.05),
-                        ),
-                      ),
-                    ),
-                  ],
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24.r),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: effectiveGradient,
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24.r),
+        child: Stack(
+          children: [
+            // Decorative circle
+            Positioned(
+              top: -40.h,
+              right: 40.w,
+              child: Container(
+                width: 150.w,
+                height: 150.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withOpacity(0.08),
                 ),
               ),
             ),
-          ),
 
-          // PRODUCT IMAGE - EXTENDS ABOVE THE CARD
-          Positioned(
-            right: -10.w,
-            bottom: -30.w,
-            child: Hero(
-              tag: 'banner_product_${banner.id}',
-              child: SizedBox(
-                width: 200.w,
-                height: 220.h,
-                child: CachedNetworkImage(
-                  imageUrl: banner.imageUrl,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.bottomCenter,
-                  fadeInDuration: const Duration(milliseconds: 200),
-                  httpHeaders: const {
-                    'Accept': 'image/webp,image/apng,image/png,image/*,*/*;q=0.8',
-                    'Cache-Control': 'max-age=86400',
-                  },
-                  errorWidget: (context, url, error) => Container(
-                    alignment: Alignment.bottomCenter,
-                    padding: EdgeInsets.only(bottom: 50.h),
-                    child: Icon(
-                      Icons.broken_image_outlined,
-                      color: Colors.white.withOpacity(0.4),
-                      size: 50.r,
+            // PRODUCT IMAGE - NOW INSIDE THE CARD
+            Positioned(
+              right: 0,
+              bottom: 0,
+              top: 0,
+              child: Hero(
+                tag: 'banner_product_${banner.id}',
+                child: SizedBox(
+                  width: 0.45.sw,
+                  child: CachedNetworkImage(
+                    imageUrl: banner.imageUrl,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.centerRight,
+                    fadeInDuration: const Duration(milliseconds: 200),
+                    httpHeaders: const {
+                      'Accept': 'image/webp,image/apng,image/png,image/*,*/*;q=0.8',
+                      'Cache-Control': 'max-age=86400',
+                    },
+                    errorWidget: (context, url, error) => Container(
+                      alignment: Alignment.centerRight,
+                      padding: EdgeInsets.only(right: 20.w),
+                      child: Icon(
+                        Icons.broken_image_outlined,
+                        color: Colors.white.withOpacity(0.4),
+                        size: 50.r,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+
+            // TEXT CONTENT
+            Positioned(
+              left: 20.w,
+              top: 0,
+              bottom: 0,
+              child: SizedBox(
+                width: 0.45.sw,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (subtitle.isNotEmpty) ...[
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 4.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.25),
+                          borderRadius: BorderRadius.circular(16.r),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.5),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Text(
+                          subtitle.toUpperCase(),
+                          style: AppTextStyles.labelSmall.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.1,
+                            fontSize: 8.sp,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                    ],
+
+                    Text(
+                      title,
+                      style: AppTextStyles.h4.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        height: 1.1,
+                        fontSize: 18.sp,
+                      ),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+
+                    SizedBox(height: 12.h),
+
+                    if (banner.actionLink.isNotEmpty)
+                      _buildShopNowButton(context, banner, l10n.shopNow),
+                  ],
+                ),
+              ),
+            ),
+
+            // Tap overlay
+            Positioned.fill(
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => _handleBannerTap(context, banner),
+                  borderRadius: BorderRadius.circular(24.r),
+                  splashColor: Colors.white.withOpacity(0.1),
+                  highlightColor: Colors.white.withOpacity(0.05),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

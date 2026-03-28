@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_cart/features/admin/authentication/presentation/bloc/auth_state.dart';
+import 'package:esports/features/admin/authentication/presentation/bloc/auth_state.dart';
 
 import '../../../main/presentation/bloc/admin_data_bloc.dart';
 import '../bloc/auth_bloc.dart';

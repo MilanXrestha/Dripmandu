@@ -14,7 +14,7 @@ import '../widgets/banner_carousel.dart';
 import '../widgets/category_horizontal_list.dart';
 import '../widgets/product_horizontal_list.dart';
 import '../widgets/home_shimmer.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../notification/presentation/widgets/notification_badge.dart';
@@ -182,28 +182,22 @@ class _HomeScreenState extends State<HomeScreen>
                       ),
 
                       // BANNER
-                      Transform.translate(
-                        offset: Offset(0, -30.h),
-                        child: BannerCarousel(
-                          banners: dataState.banners,
-                          onBannerTapped: (bannerId, actionLink) {
-                            
-                          },
-                        ),
+                      BannerCarousel(
+                        banners: dataState.banners,
+                        onBannerTapped: (bannerId, actionLink) {
+                          
+                        },
                       ),
 
                       // CATEGORIES
-                      Transform.translate(
-                        offset: Offset(0, -5.h),
-                        child: CategoryHorizontalList(
-                          categories: dataState.categories,
-                          onCategoryTapped: (categoryId, categoryName) {
-                            
-                          },
-                          onSeeAllTapped: () {
-                            
-                          },
-                        ),
+                      CategoryHorizontalList(
+                        categories: dataState.categories,
+                        onCategoryTapped: (categoryId, categoryName) {
+                          
+                        },
+                        onSeeAllTapped: () {
+                          
+                        },
                       ),
 
                       // FEATURED PRODUCTS

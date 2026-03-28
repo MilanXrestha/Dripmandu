@@ -39,27 +39,6 @@ class SignUpWithEmailPasswordEvent extends AuthEvent {
 
 class SignInWithGoogleEvent extends AuthEvent {}
 
-class SignInWithFacebookEvent extends AuthEvent {}
-
-class VerifyPhoneNumberEvent extends AuthEvent {
-  final String phoneNumber;
-
-  const VerifyPhoneNumberEvent({required this.phoneNumber});
-
-  @override
-  List<Object?> get props => [phoneNumber];
-}
-
-class VerifyOTPEvent extends AuthEvent {
-  final String verificationId;
-  final String otp;
-
-  const VerifyOTPEvent({required this.verificationId, required this.otp});
-
-  @override
-  List<Object?> get props => [verificationId, otp];
-}
-
 class ResetPasswordEvent extends AuthEvent {
   final String email;
 

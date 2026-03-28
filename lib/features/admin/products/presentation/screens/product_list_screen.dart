@@ -8,7 +8,7 @@ import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/storage/local/hive_manager.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../core/utils/number_format_utils.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/product_entity.dart';
 import '../../../main/presentation/bloc/admin_data_bloc.dart';
 import '../bloc/product_bloc.dart';

@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../../orders/domain/entities/order_entity.dart';

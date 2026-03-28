@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:quick_cart/core/constants/app_constants.dart';
+import 'package:esports/core/constants/app_constants.dart';
 import '../../../../../../core/constants/api_constants.dart';
 import '../../../../../../core/error/exceptions.dart';
 import '../../../../../../core/network/proto_api_client.dart';

@@ -1,14 +1,14 @@
-import '../config/flavor_config.dart';
+import '../config/app_config.dart';
 
 /// Provides constant API endpoint paths and helper methods to construct full URLs
-/// based on the current flavor configuration.
+/// based on the current app configuration.
 class ApiConstants {
-  /// Retrieves the base URL from the current flavor configuration.
-  static String get baseUrl => FlavorConfig.instance.apiBaseUrl;
+  /// Retrieves the base URL from the current app configuration.
+  static String get baseUrl => AppConfig.instance.apiBaseUrl;
 
   /// Constructs a full API URL by combining the base URL with the provided endpoint.
   static String getUrl(String endpoint) {
-    return FlavorConfig.instance.getApiUrl(endpoint);
+    return AppConfig.instance.getApiUrl(endpoint);
   }
 
   /// Authentication-related endpoints.

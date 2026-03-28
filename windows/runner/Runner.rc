@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.ecommerce" "\0"
-            VALUE "FileDescription", "quick_cart" "\0"
+            VALUE "FileDescription", "esports" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "quick_cart" "\0"
+            VALUE "InternalName", "esports" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.ecommerce. All rights reserved." "\0"
-            VALUE "OriginalFilename", "quick_cart.exe" "\0"
-            VALUE "ProductName", "quick_cart" "\0"
+            VALUE "OriginalFilename", "esports.exe" "\0"
+            VALUE "ProductName", "esports" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

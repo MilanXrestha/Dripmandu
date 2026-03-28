@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:quick_cart/core/utils/token_manager.dart';
+import 'package:esports/core/utils/token_manager.dart';
 import '../../../../../core/error/exceptions.dart';
 import '../../../../../core/error/failures.dart';
 import '../../domain/entities/user.dart';
@@ -155,96 +155,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-  @override
-  Future<User> signInWithFacebook() async {
-    try {
-      final user = await remoteDataSource.signInWithFacebook();
 
-      final backendToken =
-      await TokenManager.syncUserWithBackend(forceRefresh: true);
-
-      if (backendToken != null && backendToken.isNotEmpty) {
-        await localDataSource.cacheUser(_toUserModel(user));
-        await localDataSource.cacheToken(backendToken);
-      } else {
-        throw const ServerFailure(message: 'Failed to authenticate with backend');
-      }
-
-      return user;
-    } on AuthException catch (e) {
-      throw AuthFailure(message: e.message);
-    } on ServerException catch (e) {
-      throw ServerFailure(message: e.message);
-    } catch (e) {
-      throw ServerFailure(message: e.toString());
-    }
-  }
-
-  @override
-  Future<void> verifyPhoneNumber({
-    required String phoneNumber,
-    required Function(User) verificationCompleted,
-    required Function(Exception) verificationFailed,
-    required Function(String, int?) codeSent,
-    required Function(String) codeAutoRetrievalTimeout,
-  }) async {
-    try {
-      await remoteDataSource.verifyPhoneNumber(
-        phoneNumber: phoneNumber,
-        verificationCompleted: (user) async {
-          final backendToken =
-          await TokenManager.syncUserWithBackend(forceRefresh: true);
-
-          if (backendToken != null && backendToken.isNotEmpty) {
-            await localDataSource.cacheUser(_toUserModel(user));
-            await localDataSource.cacheToken(backendToken);
-          }
-
-          verificationCompleted(user);
-        },
-        verificationFailed: (e) => verificationFailed(e),
-        codeSent: codeSent,
-        codeAutoRetrievalTimeout: codeAutoRetrievalTimeout,
-      );
-    } on AuthException catch (e) {
-      throw AuthFailure(message: e.message);
-    } on ServerException catch (e) {
-      throw ServerFailure(message: e.message);
-    } catch (e) {
-      throw ServerFailure(message: e.toString());
-    }
-  }
-
-  @override
-  Future<User> verifyOTP({
-    required String verificationId,
-    required String otp,
-  }) async {
-    try {
-      final user = await remoteDataSource.verifyOTP(
-        verificationId: verificationId,
-        otp: otp,
-      );
-
-      final backendToken =
-      await TokenManager.syncUserWithBackend(forceRefresh: true);
-
-      if (backendToken != null && backendToken.isNotEmpty) {
-        await localDataSource.cacheUser(_toUserModel(user));
-        await localDataSource.cacheToken(backendToken);
-      } else {
-        throw const ServerFailure(message: 'Failed to authenticate with backend');
-      }
-
-      return user;
-    } on AuthException catch (e) {
-      throw AuthFailure(message: e.message);
-    } on ServerException catch (e) {
-      throw ServerFailure(message: e.message);
-    } catch (e) {
-      throw ServerFailure(message: e.toString());
-    }
-  }
 
   @override
   Future<void> signOut() async {

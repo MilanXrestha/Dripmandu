@@ -4,13 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:quick_cart/core/theme/app_colors_extension.dart';
+import 'package:esports/core/theme/app_colors_extension.dart';
 import '../../../../../core/di/injection_container.dart' as di;
 import '../../../../../core/localization/cubit/localization_cubit.dart';
 import '../../../../../core/localization/cubit/localization_state.dart';
 import '../../../../../core/resources/app_colors.dart';
 import '../../../../../core/resources/app_text_styles.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../admin/contents/domain/usecases/content_usecases.dart';
 import '../../../../admin/contents/domain/entities/content_entity.dart';
 

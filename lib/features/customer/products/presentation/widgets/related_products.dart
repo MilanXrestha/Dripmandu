@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../core/di/injection_container.dart' as di;
 import '../../../../admin/products/domain/entities/product_entity.dart';
 import '../../../home/domain/usecases/customer_product_usecases.dart';

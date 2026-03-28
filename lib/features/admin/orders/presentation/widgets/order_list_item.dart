@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:quick_cart/core/theme/app_colors_extension.dart';
-import 'package:quick_cart/core/resources/app_text_styles.dart';
-import 'package:quick_cart/core/resources/app_colors.dart';
+import 'package:esports/core/theme/app_colors_extension.dart';
+import 'package:esports/core/resources/app_text_styles.dart';
+import 'package:esports/core/resources/app_colors.dart';
 import '../../domain/entities/order_entity.dart';
 import 'order_status_badge.dart';
 import 'payment_method_badge.dart';

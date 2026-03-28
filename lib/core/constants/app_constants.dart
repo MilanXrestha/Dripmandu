@@ -1,21 +1,12 @@
-import '../config/flavor_config.dart';
+import '../config/app_config.dart';
 
 /// Provides constant values and configuration settings for the application.
 class AppConstants {
-  /// Retrieves the application name based on the current flavor configuration.
-  static String get appName => FlavorConfig.instance.name;
+  /// Retrieves the application name from the app configuration.
+  static String get appName => AppConfig.instance.name;
 
-  /// Retrieves the application identifier based on the current flavor.
-  static String get appIdentifier {
-    switch (FlavorConfig.instance.flavor) {
-      case Flavor.dev:
-        return 'com.quickcart.dev';
-      case Flavor.staging:
-        return 'com.quickcart.staging';
-      case Flavor.prod:
-        return 'com.quickcart';
-    }
-  }
+  /// The application identifier.
+  static String get appIdentifier => 'com.esports.app';
 
   /// Network timeout durations (in seconds).
   static const int apiTimeoutDuration = 30;
@@ -55,9 +46,9 @@ class AppConstants {
   static const int bannersCacheDuration = 6;
   static const int reviewsCacheDuration = 1;
 
-  /// Retrieves logging enablement status from the current flavor configuration.
-  static bool get enableLogging => FlavorConfig.instance.enableLogging;
+  /// Retrieves logging enablement status from the app configuration.
+  static bool get enableLogging => AppConfig.instance.enableLogging;
 
-  /// Retrieves analytics enablement status from the current flavor configuration.
-  static bool get enableAnalytics => FlavorConfig.instance.enableAnalytics;
+  /// Retrieves analytics enablement status from the app configuration.
+  static bool get enableAnalytics => AppConfig.instance.enableAnalytics;
 }

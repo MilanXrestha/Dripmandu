@@ -1,4 +1,4 @@
-import 'package:quick_cart/generated/protos/short.pb.dart';
+import 'package:esports/generated/protos/short.pb.dart';
 import '../../domain/entities/short_entity.dart';
 
 /// Data model for customer-facing short videos
@@ -20,14 +20,11 @@ class CustomerShortModel extends CustomerShortEntity {
     super.productImage,
     required super.createdAt,
     required super.updatedAt,
-    super.isDownloaded,
-    super.localVideoPath,
-    super.localThumbnailPath,
   });
 
   /// Creates model from Protocol Buffer message
   /// Optimized for efficient data transfer from server
-  factory CustomerShortModel.fromProto(Short proto, {String? localPath}) {
+  factory CustomerShortModel.fromProto(Short proto) {
     return CustomerShortModel(
       id: proto.id,
       title: proto.titleEn,
@@ -44,8 +41,6 @@ class CustomerShortModel extends CustomerShortEntity {
       productImage: proto.productImage.isNotEmpty ? proto.productImage : null,
       createdAt: proto.createdAt,
       updatedAt: proto.updatedAt,
-      isDownloaded: localPath != null,
-      localVideoPath: localPath,
     );
   }
 
@@ -68,9 +63,6 @@ class CustomerShortModel extends CustomerShortEntity {
       productImage: json['product_image'],
       createdAt: json['created_at'] ?? '',
       updatedAt: json['updated_at'] ?? '',
-      isDownloaded: json['is_downloaded'] ?? false,
-      localVideoPath: json['local_video_path'],
-      localThumbnailPath: json['local_thumbnail_path'],
     );
   }
 
@@ -92,9 +84,6 @@ class CustomerShortModel extends CustomerShortEntity {
       'product_image': productImage,
       'created_at': createdAt,
       'updated_at': updatedAt,
-      'is_downloaded': isDownloaded,
-      'local_video_path': localVideoPath,
-      'local_thumbnail_path': localThumbnailPath,
     };
   }
 }

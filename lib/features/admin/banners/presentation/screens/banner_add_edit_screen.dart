@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/banner_entity.dart';
 import '../bloc/banner_bloc.dart';
 import '../../../main/presentation/bloc/admin_data_bloc.dart';

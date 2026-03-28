@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../admin/notifications/presentation/bloc/notification_bloc.dart' hide RefreshNotificationsEvent;
 import '../../../../admin/notifications/domain/entities/notification_entity.dart';
 import '../../../main/presentation/bloc/customer_data_bloc.dart';

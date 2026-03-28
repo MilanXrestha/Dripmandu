@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Quick Cart</string>
-
-    <string name="facebook_app_id">1449201803111325</string>
-    <string name="fb_login_protocol_scheme">fb1449201803111325</string>
-    <string name="facebook_client_token">8d63cd0d5bfed9a96d3adad84bf309db</string>
-
+    <string name="app_name">Esports</string>
 </resources>

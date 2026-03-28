@@ -2,7 +2,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
-import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hive/hive.dart';
@@ -131,15 +130,12 @@ import '../../features/customer/authentication/data/datasources/remote/auth_remo
 import '../../features/customer/authentication/data/datasources/remote/auth_remote_datasource_impl.dart';
 import '../../features/customer/authentication/data/repositories/auth_repository_impl.dart';
 import '../../features/customer/authentication/domain/repositories/auth_repository.dart';
+import '../../features/customer/authentication/domain/usecases/sign_in_with_email_password.dart';
+import '../../features/customer/authentication/domain/usecases/sign_in_with_google.dart';
+import '../../features/customer/authentication/domain/usecases/sign_up_with_email_password.dart';
+import '../../features/customer/authentication/domain/usecases/sign_out.dart';
 import '../../features/customer/authentication/domain/usecases/get_auth_state.dart';
 import '../../features/customer/authentication/domain/usecases/reset_password.dart';
-import '../../features/customer/authentication/domain/usecases/sign_in_with_email_password.dart';
-import '../../features/customer/authentication/domain/usecases/sign_in_with_facebook.dart';
-import '../../features/customer/authentication/domain/usecases/sign_in_with_google.dart';
-import '../../features/customer/authentication/domain/usecases/sign_out.dart';
-import '../../features/customer/authentication/domain/usecases/sign_up_with_email_password.dart';
-import '../../features/customer/authentication/domain/usecases/verify_otp.dart';
-import '../../features/customer/authentication/domain/usecases/verify_phone_number.dart';
 import '../../features/customer/authentication/presentation/bloc/auth_bloc.dart';
 import '../../features/customer/authentication/presentation/cubits/form_cubit.dart';
 import '../../features/customer/cart/presentation/bloc/cart_bloc.dart';
@@ -179,18 +175,12 @@ import '../../features/customer/profile/presentation/cubit/user_profile_cubit.da
 import '../../features/customer/search/data/datasources/local/search_history_local_datasource.dart';
 import '../../features/customer/search/domain/usecases/search_usecases.dart';
 import '../../features/customer/search/presentation/bloc/search_bloc.dart';
-import '../../features/customer/shorts/data/datasources/local/download_local_datasource.dart';
 import '../../features/customer/shorts/data/datasources/local/shorts_local_datasource.dart';
 import '../../features/customer/shorts/data/datasources/remote/shorts_remote_datasource.dart';
 import '../../features/customer/shorts/data/repositories/customer_shorts_repository_impl.dart';
-import '../../features/customer/shorts/data/repositories/download_repository_impl.dart';
-import '../../features/customer/shorts/data/services/download_service.dart';
 import '../../features/customer/shorts/domain/repositories/customer_shorts_repository.dart';
-import '../../features/customer/shorts/domain/repositories/download_repository.dart';
-import '../../features/customer/shorts/domain/usecases/download_short_usecase.dart';
 import '../../features/customer/shorts/domain/usecases/get_shorts_usecase.dart';
 import '../../features/customer/shorts/domain/usecases/like_short_usecase.dart';
-import '../../features/customer/shorts/presentation/bloc/downloads/download_bloc.dart';
 import '../../features/customer/shorts/presentation/bloc/shorts/shorts_bloc.dart';
 import '../../features/customer/wishlist/presentation/bloc/wishlist_bloc.dart';
 import '../../features/customer/main/presentation/bloc/customer_data_bloc.dart';
@@ -209,8 +199,7 @@ Future<void> init() async {
   final firebaseAuth = firebase_auth.FirebaseAuth.instance;
   sl.registerLazySingleton(() => firebaseAuth);
 
-  final facebookAuth = FacebookAuth.instance;
-  sl.registerLazySingleton(() => facebookAuth);
+
 
   final internetConnectionChecker = InternetConnectionChecker.createInstance();
   sl.registerLazySingleton(() => internetConnectionChecker);
@@ -301,7 +290,6 @@ Future<void> init() async {
   sl.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(
       firebaseAuth: sl(),
-      facebookAuth: sl(),
       dio: sl(),
       localDataSource: sl<customer_auth_local.AuthLocalDataSource>(),
     ),
@@ -318,11 +306,8 @@ Future<void> init() async {
   sl.registerLazySingleton(() => SignInWithEmailPassword(sl()));
   sl.registerLazySingleton(() => SignUpWithEmailPassword(sl()));
   sl.registerLazySingleton(() => SignInWithGoogle(sl()));
-  sl.registerLazySingleton(() => SignInWithFacebook(sl()));
   sl.registerLazySingleton(() => ResetPassword(sl()));
   sl.registerLazySingleton(() => SignOut(sl()));
-  sl.registerLazySingleton(() => VerifyPhoneNumber(sl()));
-  sl.registerLazySingleton(() => VerifyOTP(sl()));
 
   sl.registerFactory(
     () => AuthBloc(
@@ -330,11 +315,35 @@ Future<void> init() async {
       signInWithEmailPassword: sl(),
       signUpWithEmailPassword: sl(),
       signInWithGoogle: sl(),
-      signInWithFacebook: sl(),
       resetPassword: sl(),
       signOut: sl(),
-      verifyPhoneNumber: sl(),
-      verifyOTP: sl(),
+    ),
+  );
+
+  /// Register customer shorts dependencies.
+  sl.registerLazySingleton<ShortsLocalDataSource>(
+    () => ShortsLocalDataSourceImpl(),
+  );
+
+  sl.registerLazySingleton<ShortsRemoteDataSource>(
+    () => ShortsRemoteDataSourceImpl(dio: sl()),
+  );
+
+  sl.registerLazySingleton<CustomerShortsRepository>(
+    () => CustomerShortsRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+      networkInfo: sl(),
+    ),
+  );
+
+  sl.registerLazySingleton(() => GetShortsUseCase(sl()));
+  sl.registerLazySingleton(() => LikeShortUseCase(sl()));
+
+  sl.registerFactory(
+    () => ShortsBloc(
+      getShortsUseCase: sl(),
+      likeShortUseCase: sl(),
     ),
   );
 
@@ -867,46 +876,4 @@ Future<void> initAdminDependencies() async {
   );
 
   /// Customer shorts dependencies.
-  sl.registerLazySingleton<ShortsLocalDataSource>(
-    () => ShortsLocalDataSourceImpl(),
-  );
-  sl.registerLazySingleton<ShortsRemoteDataSource>(
-    () => ShortsRemoteDataSourceImpl(dio: sl()),
-  );
-  sl.registerLazySingleton<DownloadLocalDataSource>(
-    () => DownloadLocalDataSourceImpl(),
-  );
-  sl.registerLazySingleton<DownloadService>(
-    () => DownloadService(
-      localDataSource: sl(),
-      shortsLocalDataSource: sl(),
-      dio: sl(),
-    ),
-  );
-  sl.registerLazySingleton<CustomerShortsRepository>(
-    () => CustomerShortsRepositoryImpl(
-      remoteDataSource: sl(),
-      localDataSource: sl(),
-      networkInfo: sl(),
-    ),
-  );
-  sl.registerLazySingleton<DownloadRepository>(
-    () => DownloadRepositoryImpl(
-      localDataSource: sl(),
-      shortsLocalDataSource: sl(),
-      downloadService: sl(),
-    ),
-  );
-  sl.registerLazySingleton(() => GetShortsUseCase(sl()));
-  sl.registerLazySingleton(() => LikeShortUseCase(sl()));
-  sl.registerLazySingleton(() => DownloadShortUseCase(sl()));
-
-  sl.registerFactory(
-    () => ShortsBloc(
-      getShortsUseCase: sl(),
-      likeShortUseCase: sl(),
-      downloadShortUseCase: sl(),
-    ),
-  );
-  sl.registerFactory(() => DownloadBloc(repository: sl()));
 }

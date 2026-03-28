@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:quick_cart/features/admin/users/presentation/widgets/user_role_badge.dart';
+import 'package:esports/features/admin/users/presentation/widgets/user_role_badge.dart';
 import '../../domain/entities/user_entity.dart';
 
 class UserListItem extends StatelessWidget {

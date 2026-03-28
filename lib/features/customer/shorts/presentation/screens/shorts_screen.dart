@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:quick_cart/features/customer/shorts/presentation/widgets/shorts_error_widget.dart';
+import 'package:esports/features/customer/shorts/presentation/widgets/shorts_error_widget.dart';
 import '../../../../../core/di/injection_container.dart' as di;
-import '../bloc/downloads/download_bloc.dart';
 import '../bloc/shorts/shorts_bloc.dart';
 import '../bloc/shorts/shorts_event.dart';
 import '../bloc/shorts/shorts_state.dart';
@@ -31,7 +30,6 @@ class _ShortsScreenState extends State<ShortsScreen>
 
   late final PageController _pageController;
   late final ShortsBloc _shortsBloc;
-  late final DownloadBloc _downloadBloc;
   int _currentIndex = 0;
   bool _isAppInForeground = true;
 
@@ -40,22 +38,8 @@ class _ShortsScreenState extends State<ShortsScreen>
     super.initState();
     _pageController = PageController();
     _shortsBloc = context.read<ShortsBloc>();
-    _downloadBloc = di.sl<DownloadBloc>();
 
     WidgetsBinding.instance.addObserver(this);
-
-    // Listen to download snackbar messages
-    _downloadBloc.snackbarStream.listen((message) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(message),
-            duration: const Duration(seconds: 2),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    });
   }
 
   @override
@@ -94,12 +78,8 @@ class _ShortsScreenState extends State<ShortsScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider.value(value: _shortsBloc),
-        BlocProvider.value(value: _downloadBloc),
-      ],
+    return BlocProvider.value(
+      value: _shortsBloc,
       child: Scaffold(
         backgroundColor: Colors.black,
         body: BlocBuilder<ShortsBloc, ShortsState>(

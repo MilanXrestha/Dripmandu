@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:cloudinary_public/cloudinary_public.dart';
-import 'package:quick_cart/core/constants/app_constants.dart';
+import 'package:esports/core/constants/app_constants.dart';
 
 abstract class ImageUploadState extends Equatable {
   const ImageUploadState();

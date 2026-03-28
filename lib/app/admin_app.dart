@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_quill/flutter_quill.dart';
-import 'package:quick_cart/features/admin/shorts/presentation/cubit/video_player_cubit.dart';
-import 'package:quick_cart/features/admin/shorts/presentation/cubit/video_upload_cubit.dart';
+import 'package:esports/features/admin/shorts/presentation/cubit/video_player_cubit.dart';
+import 'package:esports/features/admin/shorts/presentation/cubit/video_upload_cubit.dart';
 import '../core/di/injection_container.dart' as di;
 import '../core/localization/cubit/localization_cubit.dart';
 import '../core/localization/cubit/localization_state.dart';
@@ -29,7 +29,7 @@ import '../features/admin/settings/presentation/bloc/settings_bloc.dart';
 import '../features/admin/shorts/presentation/bloc/shorts_bloc.dart';
 import '../features/admin/transactions/presentation/bloc/transaction_bloc.dart';
 import '../features/admin/users/presentation/bloc/user_bloc.dart';
-import '../generated/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 
 // The main entry point for the admin application, responsible for setting up
 // the app's core configurations, including screen scaling, state management,
@@ -82,7 +82,7 @@ class AdminApp extends StatelessWidget {
                     // Configure the MaterialApp with routing, theming, and localization settings.
                     return MaterialApp.router(
                       debugShowCheckedModeBanner: false,
-                      title: 'Dripmandu Admin',
+                      title: 'Esports Admin',
                       theme: AppTheme.lightTheme,
                       darkTheme: AppTheme.darkTheme,
                       themeMode: themeState.themeMode,

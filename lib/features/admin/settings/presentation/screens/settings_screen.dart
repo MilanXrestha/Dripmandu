@@ -10,7 +10,7 @@ import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../core/theme/cubit/theme_cubit.dart';
 import '../../../../../core/theme/cubit/theme_state.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/settings_entity.dart';
 import '../bloc/settings_bloc.dart';
 
@@ -837,7 +837,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'QuickCart Admin',
+                      'Esports Admin',
                       style: AppTextStyles.h4.copyWith(
                         color: colors.textPrimary,
                         fontWeight: FontWeight.w700,
@@ -881,7 +881,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               ),
               SizedBox(width: 8.w),
               Text(
-                '2024 QuickCart. All rights reserved.',
+                '2024 Esports. All rights reserved.',
                 style: AppTextStyles.bodySmall.copyWith(
                   color: colors.textSecondary,
                   fontWeight: FontWeight.w500,

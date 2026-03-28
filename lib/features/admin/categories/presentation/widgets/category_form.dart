@@ -8,7 +8,7 @@ import 'package:desktop_drop/desktop_drop.dart';
 
 import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../../shared/presentation/cubit/image_upload_cubit.dart';
 

@@ -16,7 +16,7 @@ class OnboardingModel {
 final List<OnboardingModel> onboardingData = [
   OnboardingModel(
     lottieAsset: Assets.animations.shopping.replaceFirst(
-      'packages/quick_cart/',
+      'packages/esports/',
       '',
     ),
     titleKey: 'onboarding_title_1',
@@ -24,7 +24,7 @@ final List<OnboardingModel> onboardingData = [
   ),
   OnboardingModel(
     lottieAsset: Assets.animations.delivery.replaceFirst(
-      'packages/quick_cart/',
+      'packages/esports/',
       '',
     ),
     titleKey: 'onboarding_title_2',
@@ -32,7 +32,7 @@ final List<OnboardingModel> onboardingData = [
   ),
   OnboardingModel(
     lottieAsset: Assets.animations.payment.replaceFirst(
-      'packages/quick_cart/',
+      'packages/esports/',
       '',
     ),
     titleKey: 'onboarding_title_3',

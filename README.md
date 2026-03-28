@@ -1,4 +1,4 @@
-# 🛍️ Dripmandu – Full-Stack E-Commerce App  
+# 🛍️ Esports – Full-Stack E-Commerce App  
 **Modern Clothing E-Commerce Platform built with Flutter, Node.js, Supabase & Firebase**
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
@@ -11,7 +11,7 @@
 
 ## 📖 Overview
 
-**Dripmandu** is a comprehensive full-stack e-commerce solution designed for the Nepali clothing market. The platform features a customer mobile app, admin desktop application, and robust backend infrastructure with real-time capabilities.
+**Esports** is a comprehensive full-stack e-commerce solution designed for the Nepali clothing market. The platform features a customer mobile app, admin desktop application, and robust backend infrastructure with real-time capabilities.
 
 ### 🎯 Key Components
 - **Customer Mobile App** – Cross-platform Flutter app for iOS & Android
@@ -102,8 +102,8 @@ lib/
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/MilanXrestha/Dripmandu.git
-cd Dripmandu
+git clone https://github.com/MilanXrestha/Esports.git
+cd Esports
 ```
 
 2. **Install Flutter dependencies**
@@ -111,53 +111,10 @@ cd Dripmandu
 flutter pub get
 ```
 
-3. **Configure environment files**
+3. **Run the application**
 ```bash
-# Create .env files for each environment
-cp .env.example .env.dev
-cp .env.example .env.staging
-cp .env.example .env.prod
+flutter run
 ```
-
-4. **Run the application**
-```bash
-# Development
-flutter run --flavor dev -t lib/main_dev.dart
-
-# Staging
-flutter run --flavor staging -t lib/main_staging.dart
-
-# Production
-flutter run --flavor prod -t lib/main_prod.dart
-```
-
-### Backend Setup
-```bash
-cd backend
-npm install
-npm run dev
-```
-
----
-
-## 🔧 Configuration
-
-### Environment Variables
-```env
-API_BASE_URL=https://api.dripmandu.com
-SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_supabase_key
-FIREBASE_API_KEY=your_firebase_key
-CLOUDINARY_URL=your_cloudinary_url
-ESEWA_MERCHANT_CODE=your_esewa_code
-```
-
-### Build Variants
-| Flavor | Purpose | API Endpoint |
-|--------|---------|--------------|
-| `dev` | Development | `https://dev-api.dripmandu.com` |
-| `staging` | Testing | `https://staging-api.dripmandu.com` |
-| `prod` | Production | `https://api.dripmandu.com` |
 
 ---
 

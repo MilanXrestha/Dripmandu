@@ -29,7 +29,7 @@ import '../../features/customer/profile/presentation/screens/profile_screen.dart
 import '../../features/customer/profile/presentation/screens/terms_conditions_screen.dart';
 import '../../features/customer/profile/presentation/screens/transaction_history_screen.dart';
 import '../../features/customer/search/presentation/screens/search_screen.dart';
-import '../../features/customer/shorts/presentation/screens/downloads_screen.dart';
+
 import '../../features/customer/splash/presentation/screens/splash_screen.dart';
 import '../di/injection_container.dart' as di;
 import '../utils/token_manager.dart';
@@ -184,11 +184,7 @@ class AppRouter {
             ),
           ),
 
-          /// Downloads (shorts) route.
-          GoRoute(
-            path: '/profile/downloads',
-            builder: (context, state) => const DownloadsScreen(),
-          ),
+
 
           /// Transactions route.
           GoRoute(

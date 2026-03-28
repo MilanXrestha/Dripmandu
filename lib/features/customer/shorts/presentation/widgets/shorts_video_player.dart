@@ -80,17 +80,7 @@ class _ShortsVideoPlayerState extends State<ShortsVideoPlayer> {
     try {
       VideoPlayerController controller;
 
-      // Check if video is downloaded locally
-      if (widget.short.isDownloaded && widget.short.localVideoPath != null) {
-        final file = File(widget.short.localVideoPath!);
-        if (await file.exists()) {
-          controller = VideoPlayerController.file(file);
-        } else {
-          controller = _createCachedController();
-        }
-      } else {
-        controller = _createCachedController();
-      }
+      controller = _createCachedController();
 
       await controller.initialize();
       await controller.setLooping(true);

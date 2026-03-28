@@ -103,8 +103,4 @@ class CustomerShortsRepositoryImpl implements CustomerShortsRepository {
     return false;
   }
 
-  @override
-  Future<List<CustomerShortEntity>> getDownloadedShorts() async {
-    return await localDataSource.getDownloadedShorts();
-  }
 }

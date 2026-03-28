@@ -1,14 +1,14 @@
 {
   "@@locale": "en",
 
-  "appName": "DRIPMANDU",
-  "welcomeMessage": "Welcome to Dripmandu",
-  "welcome": "Welcome to Dripmandu",
+  "appName": "Esports",
+  "welcomeMessage": "Welcome to Esports",
+  "welcome": "Welcome to Esports",
   "splashSubtitle": "Your One-Stop Shopping Solution",
-  "copyright": "© 2025. Dripmandu",
+  "copyright": "© 2025. Esports",
   "allRightsReserved": "All Rights Reserved",
 
-  "onboarding_title_1": "Welcome to Dripmandu",
+  "onboarding_title_1": "Welcome to Esports",
   "onboarding_desc_1": "Discover thousands of products at your fingertips. Shop from anywhere, anytime.",
   "onboarding_title_2": "Fast Delivery",
   "onboarding_desc_2": "Get your orders delivered quickly to your doorstep with our express shipping.",
@@ -611,7 +611,7 @@
   "enableDisableNotifications": "Enable or disable notifications",
   "privacyPolicy": "Privacy Policy",
   "termsAndConditions": "Terms and Conditions",
-  "aboutAppDescription": "Dripmandu Admin is a powerful e-commerce management tool designed to help you manage your online store effectively.",
+  "aboutAppDescription": "Esports Admin is a powerful e-commerce management tool designed to help you manage your online store effectively.",
   "settingsSaved": "Settings saved successfully",
   "failedToLoadSettings": "Failed to load settings",
   "documentTitle": "Document Title",
@@ -886,8 +886,8 @@
   "versionInformation": "Version Information",
   "buildNumber": "Build Number",
   "packageName": "Package Name",
-  "aboutApp": "About Dripmandu",
-  "appDescription": "Dripmandu is your ultimate fashion destination — discover trendy outfits, footwear, and accessories that match your vibe. Shop the latest drops, enjoy exclusive deals, and express your unique style effortlessly.",
+  "aboutApp": "About Esports",
+  "appDescription": "Esports is your ultimate fashion destination — discover trendy outfits, footwear, and accessories that match your vibe. Shop the latest drops, enjoy exclusive deals, and express your unique style effortlessly.",
   "legal": "Legal",
 
 

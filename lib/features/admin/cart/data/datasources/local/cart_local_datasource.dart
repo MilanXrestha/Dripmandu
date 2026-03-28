@@ -1,7 +1,7 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:quick_cart/core/network/proto_buffer_wrapper.dart';
-import 'package:quick_cart/core/storage/local/hive_manager.dart';
-import 'package:quick_cart/core/utils/proto_serializer.dart';
+import 'package:esports/core/network/proto_buffer_wrapper.dart';
+import 'package:esports/core/storage/local/hive_manager.dart';
+import 'package:esports/core/utils/proto_serializer.dart';
 import '../../models/cart_model.dart';
 import '../../../../../../../generated/protos/cart.pb.dart';
 

@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_video_caching/flutter_video_caching.dart';
 import '../../../../../../core/storage/local/hive_manager.dart';
 import '../../../domain/entities/short_entity.dart';
-import '../../../domain/usecases/download_short_usecase.dart';
+
 import '../../../domain/usecases/get_shorts_usecase.dart';
 import '../../../domain/usecases/like_short_usecase.dart';
 import 'shorts_event.dart';
@@ -13,7 +13,6 @@ import 'shorts_state.dart';
 class ShortsBloc extends Bloc<ShortsEvent, ShortsState> {
   final GetShortsUseCase getShortsUseCase;
   final LikeShortUseCase likeShortUseCase;
-  final DownloadShortUseCase downloadShortUseCase;
 
   /// Number of shorts to fetch per page
   static const int _pageSize = 50;
@@ -24,13 +23,11 @@ class ShortsBloc extends Bloc<ShortsEvent, ShortsState> {
   ShortsBloc({
     required this.getShortsUseCase,
     required this.likeShortUseCase,
-    required this.downloadShortUseCase,
   }) : super(const ShortsState()) {
     on<ShortsLoadEvent>(_onLoad);
     on<ShortsLoadMoreEvent>(_onLoadMore);
     on<ShortsLikeToggleEvent>(_onLikeToggle);
     on<ShortsViewIncrementEvent>(_onViewIncrement);
-    on<ShortsDownloadEvent>(_onDownload);
     on<ShortsPageChangedEvent>(_onPageChanged);
   }
 
@@ -123,15 +120,7 @@ class ShortsBloc extends Bloc<ShortsEvent, ShortsState> {
     getShortsUseCase.repository.incrementViewCount(event.shortId);
   }
 
-  /// Downloads a short video for offline viewing
-  Future<void> _onDownload(ShortsDownloadEvent event, Emitter<ShortsState> emit) async {
-    try {
-      final short = state.shorts.firstWhere((s) => s.id == event.shortId);
-      await downloadShortUseCase(short.id, short.videoUrl, short.title);
-    } catch (e) {
-      // Silently handle download errors
-    }
-  }
+
 
   /// Handles page change in shorts viewer
   /// Triggers pre-caching of upcoming videos
@@ -143,9 +132,7 @@ class ShortsBloc extends Bloc<ShortsEvent, ShortsState> {
   /// Improves playback experience for first few shorts
   void _precacheInitialVideos(List<CustomerShortEntity> shorts) {
     for (int i = 0; i < 3 && i < shorts.length; i++) {
-      if (!shorts[i].isDownloaded) {
-        _precacheVideo(shorts[i].videoUrl);
-      }
+      _precacheVideo(shorts[i].videoUrl);
     }
   }
 
@@ -153,9 +140,7 @@ class ShortsBloc extends Bloc<ShortsEvent, ShortsState> {
   /// Background caching for smooth scrolling experience
   void _precacheNextVideos(List<CustomerShortEntity> shorts, int currentIndex) {
     for (int i = currentIndex + 1; i <= currentIndex + 2 && i < shorts.length; i++) {
-      if (!shorts[i].isDownloaded) {
-        _precacheVideo(shorts[i].videoUrl);
-      }
+      _precacheVideo(shorts[i].videoUrl);
     }
   }
 

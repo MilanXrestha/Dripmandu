@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:quick_cart/core/theme/app_colors_extension.dart';
+import 'package:esports/core/theme/app_colors_extension.dart';
 import '../../../../../core/resources/app_colors.dart';
 import '../../../../../core/resources/app_text_styles.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 
 class AppInfoScreen extends StatefulWidget {
   const AppInfoScreen({super.key});
@@ -138,7 +138,7 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
         ),
         SizedBox(height: 16.h),
         Text(
-          _packageInfo?.appName ?? 'Dripmandu',
+          _packageInfo?.appName ?? 'Esports',
           style: AppTextStyles.h3.copyWith(
             color: colors.textPrimary,
             fontWeight: FontWeight.bold,
@@ -170,7 +170,7 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
         _infoRow(l10n.buildNumber, _packageInfo?.buildNumber ?? '1', colors),
         Divider(color: colors.textSecondary.withOpacity(0.1), height: 24.h),
         _infoRow(
-            l10n.packageName, _packageInfo?.packageName ?? 'com.dripmandu.app', colors),
+            l10n.packageName, _packageInfo?.packageName ?? 'com.esports.app', colors),
       ],
     );
   }
@@ -211,7 +211,7 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
         ),
         SizedBox(height: 4.h),
         Text(
-          'Dripmandu Team',
+          'Esports Team',
           style: AppTextStyles.h5.copyWith(
             color: colors.textPrimary,
             fontWeight: FontWeight.bold,
@@ -219,7 +219,7 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
         ),
         SizedBox(height: 8.h),
         Text(
-          '© ${DateTime.now().year} Dripmandu. ${l10n.allRightsReserved}',
+          '© ${DateTime.now().year} Esports. ${l10n.allRightsReserved}',
           style: AppTextStyles.bodySmall.copyWith(
             color: colors.textSecondary,
           ),

@@ -8,7 +8,7 @@ import '../../../../../core/di/injection_container.dart' as di;
 import '../../../../../core/services/geocoding_service.dart'; // NEW
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../core/utils/number_format_utils.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../authentication/data/models/user_model.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
 import '../../../cart/presentation/bloc/cart_event.dart';

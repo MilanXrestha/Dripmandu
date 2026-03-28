@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../generated/app_localizations.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Service for validating user input fields using localized error messages.
 class ValidationService {

@@ -71,14 +71,14 @@ class User extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'userRole')
     ..aOS(8, _omitFieldNames ? '' : 'createdAt')
     ..aOS(9, _omitFieldNames ? '' : 'updatedAt')
-    ..pc<$0.Address>(10, _omitFieldNames ? '' : 'addresses', $pb.PbFieldType.PM,
+    ..pPM<$0.Address>(10, _omitFieldNames ? '' : 'addresses',
         subBuilder: $0.Address.create)
     ..aOS(11, _omitFieldNames ? '' : 'photoUrl')
     ..aOS(12, _omitFieldNames ? '' : 'firebaseUid')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  User clone() => User()..mergeFromMessage(this);
+  User clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   User copyWith(void Function(User) updates) =>
       super.copyWith((message) => updates(message as User)) as User;
@@ -90,7 +90,6 @@ class User extends $pb.GeneratedMessage {
   static User create() => User._();
   @$core.override
   User createEmptyInstance() => create();
-  static $pb.PbList<User> createRepeated() => $pb.PbList<User>();
   @$core.pragma('dart2js:noInline')
   static User getDefault() =>
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<User>(create);
@@ -227,15 +226,14 @@ class UserListResponse extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'UserListResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'quickcart'),
       createEmptyInstance: create)
-    ..pc<User>(1, _omitFieldNames ? '' : 'users', $pb.PbFieldType.PM,
-        subBuilder: User.create)
-    ..a<$core.int>(2, _omitFieldNames ? '' : 'totalCount', $pb.PbFieldType.O3)
-    ..a<$core.int>(3, _omitFieldNames ? '' : 'page', $pb.PbFieldType.O3)
-    ..a<$core.int>(4, _omitFieldNames ? '' : 'perPage', $pb.PbFieldType.O3)
+    ..pPM<User>(1, _omitFieldNames ? '' : 'users', subBuilder: User.create)
+    ..aI(2, _omitFieldNames ? '' : 'totalCount')
+    ..aI(3, _omitFieldNames ? '' : 'page')
+    ..aI(4, _omitFieldNames ? '' : 'perPage')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  UserListResponse clone() => UserListResponse()..mergeFromMessage(this);
+  UserListResponse clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   UserListResponse copyWith(void Function(UserListResponse) updates) =>
       super.copyWith((message) => updates(message as UserListResponse))
@@ -248,8 +246,6 @@ class UserListResponse extends $pb.GeneratedMessage {
   static UserListResponse create() => UserListResponse._();
   @$core.override
   UserListResponse createEmptyInstance() => create();
-  static $pb.PbList<UserListResponse> createRepeated() =>
-      $pb.PbList<UserListResponse>();
   @$core.pragma('dart2js:noInline')
   static UserListResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<UserListResponse>(create);
@@ -318,7 +314,7 @@ class LoginRequest extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  LoginRequest clone() => LoginRequest()..mergeFromMessage(this);
+  LoginRequest clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   LoginRequest copyWith(void Function(LoginRequest) updates) =>
       super.copyWith((message) => updates(message as LoginRequest))
@@ -331,8 +327,6 @@ class LoginRequest extends $pb.GeneratedMessage {
   static LoginRequest create() => LoginRequest._();
   @$core.override
   LoginRequest createEmptyInstance() => create();
-  static $pb.PbList<LoginRequest> createRepeated() =>
-      $pb.PbList<LoginRequest>();
   @$core.pragma('dart2js:noInline')
   static LoginRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<LoginRequest>(create);
@@ -395,7 +389,7 @@ class LoginResponse extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  LoginResponse clone() => LoginResponse()..mergeFromMessage(this);
+  LoginResponse clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   LoginResponse copyWith(void Function(LoginResponse) updates) =>
       super.copyWith((message) => updates(message as LoginResponse))
@@ -408,8 +402,6 @@ class LoginResponse extends $pb.GeneratedMessage {
   static LoginResponse create() => LoginResponse._();
   @$core.override
   LoginResponse createEmptyInstance() => create();
-  static $pb.PbList<LoginResponse> createRepeated() =>
-      $pb.PbList<LoginResponse>();
   @$core.pragma('dart2js:noInline')
   static LoginResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<LoginResponse>(create);
@@ -477,7 +469,7 @@ class RegisterRequest extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  RegisterRequest clone() => RegisterRequest()..mergeFromMessage(this);
+  RegisterRequest clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   RegisterRequest copyWith(void Function(RegisterRequest) updates) =>
       super.copyWith((message) => updates(message as RegisterRequest))
@@ -490,8 +482,6 @@ class RegisterRequest extends $pb.GeneratedMessage {
   static RegisterRequest create() => RegisterRequest._();
   @$core.override
   RegisterRequest createEmptyInstance() => create();
-  static $pb.PbList<RegisterRequest> createRepeated() =>
-      $pb.PbList<RegisterRequest>();
   @$core.pragma('dart2js:noInline')
   static RegisterRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<RegisterRequest>(create);
@@ -581,7 +571,7 @@ class RegisterResponse extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  RegisterResponse clone() => RegisterResponse()..mergeFromMessage(this);
+  RegisterResponse clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   RegisterResponse copyWith(void Function(RegisterResponse) updates) =>
       super.copyWith((message) => updates(message as RegisterResponse))
@@ -594,8 +584,6 @@ class RegisterResponse extends $pb.GeneratedMessage {
   static RegisterResponse create() => RegisterResponse._();
   @$core.override
   RegisterResponse createEmptyInstance() => create();
-  static $pb.PbList<RegisterResponse> createRepeated() =>
-      $pb.PbList<RegisterResponse>();
   @$core.pragma('dart2js:noInline')
   static RegisterResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<RegisterResponse>(create);
@@ -648,8 +636,7 @@ class UpdateFcmTokenRequest extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  UpdateFcmTokenRequest clone() =>
-      UpdateFcmTokenRequest()..mergeFromMessage(this);
+  UpdateFcmTokenRequest clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   UpdateFcmTokenRequest copyWith(
           void Function(UpdateFcmTokenRequest) updates) =>
@@ -663,8 +650,6 @@ class UpdateFcmTokenRequest extends $pb.GeneratedMessage {
   static UpdateFcmTokenRequest create() => UpdateFcmTokenRequest._();
   @$core.override
   UpdateFcmTokenRequest createEmptyInstance() => create();
-  static $pb.PbList<UpdateFcmTokenRequest> createRepeated() =>
-      $pb.PbList<UpdateFcmTokenRequest>();
   @$core.pragma('dart2js:noInline')
   static UpdateFcmTokenRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<UpdateFcmTokenRequest>(create);
@@ -706,8 +691,7 @@ class UpdateFcmTokenResponse extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  UpdateFcmTokenResponse clone() =>
-      UpdateFcmTokenResponse()..mergeFromMessage(this);
+  UpdateFcmTokenResponse clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   UpdateFcmTokenResponse copyWith(
           void Function(UpdateFcmTokenResponse) updates) =>
@@ -721,8 +705,6 @@ class UpdateFcmTokenResponse extends $pb.GeneratedMessage {
   static UpdateFcmTokenResponse create() => UpdateFcmTokenResponse._();
   @$core.override
   UpdateFcmTokenResponse createEmptyInstance() => create();
-  static $pb.PbList<UpdateFcmTokenResponse> createRepeated() =>
-      $pb.PbList<UpdateFcmTokenResponse>();
   @$core.pragma('dart2js:noInline')
   static UpdateFcmTokenResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<UpdateFcmTokenResponse>(create);
@@ -764,8 +746,7 @@ class UpdateProfilePhotoRequest extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  UpdateProfilePhotoRequest clone() =>
-      UpdateProfilePhotoRequest()..mergeFromMessage(this);
+  UpdateProfilePhotoRequest clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   UpdateProfilePhotoRequest copyWith(
           void Function(UpdateProfilePhotoRequest) updates) =>
@@ -779,8 +760,6 @@ class UpdateProfilePhotoRequest extends $pb.GeneratedMessage {
   static UpdateProfilePhotoRequest create() => UpdateProfilePhotoRequest._();
   @$core.override
   UpdateProfilePhotoRequest createEmptyInstance() => create();
-  static $pb.PbList<UpdateProfilePhotoRequest> createRepeated() =>
-      $pb.PbList<UpdateProfilePhotoRequest>();
   @$core.pragma('dart2js:noInline')
   static UpdateProfilePhotoRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<UpdateProfilePhotoRequest>(create);
@@ -825,8 +804,7 @@ class UpdateProfilePhotoResponse extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  UpdateProfilePhotoResponse clone() =>
-      UpdateProfilePhotoResponse()..mergeFromMessage(this);
+  UpdateProfilePhotoResponse clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   UpdateProfilePhotoResponse copyWith(
           void Function(UpdateProfilePhotoResponse) updates) =>
@@ -841,8 +819,6 @@ class UpdateProfilePhotoResponse extends $pb.GeneratedMessage {
   static UpdateProfilePhotoResponse create() => UpdateProfilePhotoResponse._();
   @$core.override
   UpdateProfilePhotoResponse createEmptyInstance() => create();
-  static $pb.PbList<UpdateProfilePhotoResponse> createRepeated() =>
-      $pb.PbList<UpdateProfilePhotoResponse>();
   @$core.pragma('dart2js:noInline')
   static UpdateProfilePhotoResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<UpdateProfilePhotoResponse>(create);
@@ -908,8 +884,7 @@ class SyncFirebaseUserRequest extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  SyncFirebaseUserRequest clone() =>
-      SyncFirebaseUserRequest()..mergeFromMessage(this);
+  SyncFirebaseUserRequest clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   SyncFirebaseUserRequest copyWith(
           void Function(SyncFirebaseUserRequest) updates) =>
@@ -923,8 +898,6 @@ class SyncFirebaseUserRequest extends $pb.GeneratedMessage {
   static SyncFirebaseUserRequest create() => SyncFirebaseUserRequest._();
   @$core.override
   SyncFirebaseUserRequest createEmptyInstance() => create();
-  static $pb.PbList<SyncFirebaseUserRequest> createRepeated() =>
-      $pb.PbList<SyncFirebaseUserRequest>();
   @$core.pragma('dart2js:noInline')
   static SyncFirebaseUserRequest getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<SyncFirebaseUserRequest>(create);
@@ -1020,8 +993,7 @@ class SyncFirebaseUserResponse extends $pb.GeneratedMessage {
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  SyncFirebaseUserResponse clone() =>
-      SyncFirebaseUserResponse()..mergeFromMessage(this);
+  SyncFirebaseUserResponse clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
   SyncFirebaseUserResponse copyWith(
           void Function(SyncFirebaseUserResponse) updates) =>
@@ -1035,8 +1007,6 @@ class SyncFirebaseUserResponse extends $pb.GeneratedMessage {
   static SyncFirebaseUserResponse create() => SyncFirebaseUserResponse._();
   @$core.override
   SyncFirebaseUserResponse createEmptyInstance() => create();
-  static $pb.PbList<SyncFirebaseUserResponse> createRepeated() =>
-      $pb.PbList<SyncFirebaseUserResponse>();
   @$core.pragma('dart2js:noInline')
   static SyncFirebaseUserResponse getDefault() => _defaultInstance ??=
       $pb.GeneratedMessage.$_defaultFor<SyncFirebaseUserResponse>(create);

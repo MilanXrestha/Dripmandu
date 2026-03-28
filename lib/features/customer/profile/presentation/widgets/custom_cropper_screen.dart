@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:crop_image/crop_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:quick_cart/core/theme/app_colors_extension.dart';
+import 'package:esports/core/theme/app_colors_extension.dart';
 
 class CustomCropperScreen extends StatefulWidget {
   final File imageFile;

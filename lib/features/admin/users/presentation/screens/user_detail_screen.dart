@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../main/presentation/bloc/admin_data_bloc.dart';
 import '../../domain/entities/user_entity.dart';
 import '../bloc/user_bloc.dart';

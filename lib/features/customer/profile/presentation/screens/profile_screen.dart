@@ -3,14 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:quick_cart/core/theme/app_colors_extension.dart';
+import 'package:esports/core/theme/app_colors_extension.dart';
 import '../../../../../core/localization/cubit/localization_cubit.dart';
 import '../../../../../core/localization/cubit/localization_state.dart';
 import '../../../../../core/resources/app_colors.dart';
 import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/theme/cubit/theme_cubit.dart';
 import '../../../../../core/theme/cubit/theme_state.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../core/di/injection_container.dart' as di;
 import '../../../../../generated/assets.gen.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
@@ -166,16 +166,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       SizedBox(height: 12.h),
 
-                      // Downloads
-                      ProfileMenuItem(
-                        icon: Icons.download_outlined,
-                        title: l10n.myDownloads,
-                        iconColor: Colors.purple,
-                        onTap: () {
-                          context.push('/profile/downloads');
-                        },
-                      ),
-                      SizedBox(height: 12.h),
+
 
                       // Transactions
                       ProfileMenuItem(

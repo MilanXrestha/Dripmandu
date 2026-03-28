@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../core/resources/app_text_styles.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../main/presentation/bloc/customer_data_bloc.dart';
 import '../../../main/presentation/bloc/customer_data_state.dart';
 import '../bloc/product_detail/product_detail_bloc.dart';

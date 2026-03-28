@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../../core/localization/cubit/localization_cubit.dart';
 import '../../../../../core/localization/cubit/localization_state.dart';
 import '../../../../../core/resources/app_text_styles.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
@@ -18,8 +18,6 @@ import '../widgets/glassmorphic_button.dart';
 import '../widgets/glassmorphic_text_field.dart';
 import '../widgets/loading_overlay.dart';
 import '../widgets/social_auth_button.dart';
-import '../widgets/phone_auth_button.dart';
-import '../widgets/phone_auth_dialog.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -487,33 +485,6 @@ class _SignupScreenState extends State<SignupScreen> {
                                                 isDarkMode: isDarkMode,
                                                 width: 24.w,
                                                 height: 24.w,
-                                              ),
-
-                                              // Facebook
-                                              SocialAuthButton(
-                                                onTap: () {
-                                                  context.read<AuthBloc>().add(
-                                                      SignInWithFacebookEvent());
-                                                },
-                                                iconPath: Assets
-                                                    .icons.svg.icFacebook.path,
-                                                isDarkMode: isDarkMode,
-                                                width: 28.w,
-                                                height: 28.w,
-                                              ),
-
-                                              // Phone
-                                              PhoneAuthButton(
-                                                onTap: () {
-                                                  showDialog(
-                                                    context: context,
-                                                    builder: (context) =>
-                                                        PhoneAuthDialog(
-                                                            isDarkMode:
-                                                            isDarkMode),
-                                                  );
-                                                },
-                                                isDarkMode: isDarkMode,
                                               ),
                                             ],
                                           ),

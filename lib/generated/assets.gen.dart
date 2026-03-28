@@ -18,16 +18,16 @@ class $AssetsAnimationsGen {
   const $AssetsAnimationsGen();
 
   /// File path: assets/animations/cart.json
-  String get cart => 'packages/quick_cart/assets/animations/cart.json';
+  String get cart => 'packages/esports/assets/animations/cart.json';
 
   /// File path: assets/animations/delivery.json
-  String get delivery => 'packages/quick_cart/assets/animations/delivery.json';
+  String get delivery => 'packages/esports/assets/animations/delivery.json';
 
   /// File path: assets/animations/payment.json
-  String get payment => 'packages/quick_cart/assets/animations/payment.json';
+  String get payment => 'packages/esports/assets/animations/payment.json';
 
   /// File path: assets/animations/shopping.json
-  String get shopping => 'packages/quick_cart/assets/animations/shopping.json';
+  String get shopping => 'packages/esports/assets/animations/shopping.json';
 
   /// List of all assets
   List<String> get values => [cart, delivery, payment, shopping];
@@ -293,7 +293,7 @@ class $AssetsIconsSvgGen {
 class Assets {
   const Assets._();
 
-  static const String package = 'quick_cart';
+  static const String package = 'esports';
 
   static const $AssetsAnimationsGen animations = $AssetsAnimationsGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
@@ -310,7 +310,7 @@ class AssetGenImage {
 
   final String _assetName;
 
-  static const String package = 'quick_cart';
+  static const String package = 'esports';
 
   final Size? size;
   final Set<String> flavors;
@@ -380,7 +380,7 @@ class AssetGenImage {
 
   String get path => _assetName;
 
-  String get keyName => 'packages/quick_cart/$_assetName';
+  String get keyName => 'packages/esports/$_assetName';
 }
 
 class AssetGenImageAnimation {
@@ -407,7 +407,7 @@ class SvgGenImage {
   final Set<String> flavors;
   final bool _isVecFormat;
 
-  static const String package = 'quick_cart';
+  static const String package = 'esports';
 
   _svg.SvgPicture svg({
     Key? key,
@@ -469,5 +469,5 @@ class SvgGenImage {
 
   String get path => _assetName;
 
-  String get keyName => 'packages/quick_cart/$_assetName';
+  String get keyName => 'packages/esports/$_assetName';
 }

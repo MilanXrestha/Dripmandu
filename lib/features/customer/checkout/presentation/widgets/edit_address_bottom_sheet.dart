@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:latlong2/latlong.dart';
 import '../../../../../core/services/geocoding_service.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../authentication/data/models/user_model.dart';
 import '../../../main/presentation/bloc/customer_data_bloc.dart';
 import '../../../main/presentation/bloc/customer_data_event.dart';

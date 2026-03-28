@@ -9,7 +9,7 @@ import '../../../../../core/localization/cubit/localization_cubit.dart';
 import '../../../../../core/localization/cubit/localization_state.dart';
 import '../../../../../core/resources/app_text_styles.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../data/models/onboarding_model.dart';
 import '../bloc/onboarding_bloc.dart';

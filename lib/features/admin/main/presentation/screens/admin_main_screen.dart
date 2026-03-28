@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:quick_cart/features/admin/authentication/presentation/bloc/auth_event.dart';
+import 'package:esports/features/admin/authentication/presentation/bloc/auth_event.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +10,7 @@ import '../../../../../core/localization/cubit/localization_cubit.dart';
 import '../../../../../core/localization/cubit/localization_state.dart';
 import '../../../../../core/theme/cubit/theme_cubit.dart';
 import '../../../../../core/theme/cubit/theme_state.dart';
-import '../../../../../generated/app_localizations.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../generated/assets.gen.dart';
 import '../../../dashboard/presentation/bloc/dashboard_event.dart';

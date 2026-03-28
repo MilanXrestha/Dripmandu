@@ -42,17 +42,3 @@ class AuthError extends AuthState {
   @override
   List<Object?> get props => [message];
 }
-
-// Phone verification state
-class AuthPhoneCodeSent extends AuthState {
-  final String verificationId;
-  final int? resendToken;
-
-  const AuthPhoneCodeSent({
-    required this.verificationId,
-    this.resendToken,
-  });
-
-  @override
-  List<Object?> get props => [verificationId, resendToken];
-}

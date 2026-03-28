@@ -48,14 +48,7 @@ class CustomerShortEntity extends Equatable {
   /// ISO timestamp when last updated
   final String updatedAt;
 
-  /// Whether video has been downloaded
-  final bool isDownloaded;
 
-  /// Local file path if downloaded
-  final String? localVideoPath;
-
-  /// Local thumbnail path if downloaded
-  final String? localThumbnailPath;
 
   const CustomerShortEntity({
     required this.id,
@@ -73,9 +66,6 @@ class CustomerShortEntity extends Equatable {
     this.productImage,
     required this.createdAt,
     required this.updatedAt,
-    this.isDownloaded = false,
-    this.localVideoPath,
-    this.localThumbnailPath,
   });
 
   /// Creates copy with updated fields
@@ -95,9 +85,6 @@ class CustomerShortEntity extends Equatable {
     String? productImage,
     String? createdAt,
     String? updatedAt,
-    bool? isDownloaded,
-    String? localVideoPath,
-    String? localThumbnailPath,
   }) {
     return CustomerShortEntity(
       id: id ?? this.id,
@@ -115,9 +102,6 @@ class CustomerShortEntity extends Equatable {
       productImage: productImage ?? this.productImage,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
-      isDownloaded: isDownloaded ?? this.isDownloaded,
-      localVideoPath: localVideoPath ?? this.localVideoPath,
-      localThumbnailPath: localThumbnailPath ?? this.localThumbnailPath,
     );
   }
 
@@ -138,8 +122,5 @@ class CustomerShortEntity extends Equatable {
     productImage,
     createdAt,
     updatedAt,
-    isDownloaded,
-    localVideoPath,
-    localThumbnailPath,
   ];
 }

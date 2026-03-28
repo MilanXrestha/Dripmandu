@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:quick_cart/features/customer/checkout/presentation/bloc/map_location_bloc.dart';
+import 'package:esports/features/customer/checkout/presentation/bloc/map_location_bloc.dart';
 import '../core/di/injection_container.dart' as di;
 import '../core/localization/cubit/localization_cubit.dart';
 import '../core/localization/cubit/localization_state.dart';
@@ -33,12 +33,10 @@ import '../features/customer/profile/presentation/bloc/profile/profile_edit_bloc
 import '../features/customer/profile/presentation/bloc/transaction/customer_transaction_bloc.dart';
 import '../features/customer/profile/presentation/cubit/user_profile_cubit.dart';
 import '../features/customer/search/presentation/bloc/search_bloc.dart';
-import '../features/customer/shorts/presentation/bloc/downloads/download_bloc.dart';
-import '../features/customer/shorts/presentation/bloc/downloads/download_event.dart';
 import '../features/customer/shorts/presentation/bloc/shorts/shorts_bloc.dart';
 import '../features/customer/shorts/presentation/bloc/shorts/shorts_event.dart';
 import '../features/customer/wishlist/presentation/bloc/wishlist_bloc.dart';
-import '../generated/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 
 class CustomerApp extends StatelessWidget {
   const CustomerApp({super.key});
@@ -93,10 +91,7 @@ class CustomerApp extends StatelessWidget {
               create: (_) => di.sl<ShortsBloc>()..add(const ShortsLoadEvent()),
             ),
 
-            // Download BLoC with initial load
-            BlocProvider(
-              create: (_) => di.sl<DownloadBloc>()..add(const DownloadLoadEvent()),
-            ),
+
 
             BlocProvider(create: (_) => di.sl<BottomNavCubit>()),
           ],
@@ -141,7 +136,7 @@ class _AppWithAuthListenerState extends State<_AppWithAuthListener> {
             return ScaffoldMessenger(
               child: NotificationHandler(
                 child: MaterialApp.router(
-                  title: 'QuickCart',
+                  title: 'Esports',
                   debugShowCheckedModeBanner: false,
                   themeMode: themeState.themeMode,
                   theme: themeCubit.lightTheme,

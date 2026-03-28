@@ -28,10 +28,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.windows:
         return windows;
       case TargetPlatform.linux:
@@ -62,7 +59,7 @@ class DefaultFirebaseOptions {
     storageBucket: 'quickcart-5a7b3.firebasestorage.app',
     androidClientId: '980306343-1s0esob5a5r8oboa4p0g51gonudupt3l.apps.googleusercontent.com',
     iosClientId: '980306343-si46h5h6pc7fjjojkj2537m6s7rb1u2m.apps.googleusercontent.com',
-    iosBundleId: 'com.ecommerce.quickCart',
+    iosBundleId: 'com.esports.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
